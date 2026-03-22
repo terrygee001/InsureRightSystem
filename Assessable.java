@@ -1,15 +1,17 @@
 /**
- * Interface for assessing client coverage rules
+ * Interface used to check client eligibility based on coverage rules.
+ * Any class implementing this must define how the rule is applied
+ * and how the client summary is displayed.
  */
 public interface Assessable {
 
     /**
-     * This checks if client meets the coverage rule
+     * returns true if the client satisfies the 40% coverage rule
      */
     boolean isWithinCoverageLimit();
 
     /**
-     * This will print summary of client details
+     * prints a formatted summary of the client and their policies
      */
     void printSummary();
 }

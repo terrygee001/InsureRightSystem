@@ -2,14 +2,14 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
- * Main class for InsureRight Insurance System
- * Handles user interaction, menu navigation, and exception management.
+ * Main class for InsureRight system.
+ * Handles menu, user input and exception handling.
  */
 public class InsureRight {
 
     static Scanner scanner = new Scanner(System.in);
 
-    // Store clients (max 10 for simplicity)
+    // max 10 clients (simple storage)
     static Client[] clients = new Client[10];
     static int clientCount = 0;
 
@@ -57,11 +57,13 @@ public class InsureRight {
             } catch (Exception e) {
                 System.out.println("Exception: " + e.getMessage());
             } finally {
+                // always runs 
                 System.out.println("System ready for next operation...\n");
             }
 
         } while (choice != 6);
 
+        // final summary
         System.out.println("Total operations processed: " + processedOperations);
     }
 
@@ -86,6 +88,7 @@ public class InsureRight {
             System.out.print("Enter Client ID (CL-XXXX): ");
             String id = scanner.next();
 
+            // check duplicate client ID
             for (int i = 0; i < clientCount; i++) {
                 if (clients[i].getClientId().equals(id)) {
                     throw new Exception("Client ID already registered");
@@ -93,7 +96,7 @@ public class InsureRight {
             }
 
             System.out.print("Enter Client Name: ");
-            scanner.nextLine(); // consume newline
+            scanner.nextLine(); // clear buffer
             String name = scanner.nextLine();
 
             double income;
@@ -108,6 +111,7 @@ public class InsureRight {
 
             Client client = new Client(id, name, income);
             clients[clientCount++] = client;
+
             System.out.println("Client registered successfully!");
 
         } catch (Exception e) {
@@ -117,28 +121,33 @@ public class InsureRight {
 
     // ================= SELECT CLIENT =================
     public static Client selectClient() {
+
         if (clientCount == 0) {
             System.out.println("No clients registered yet.");
             return null;
         }
 
         System.out.println("Registered Clients:");
+
         for (int i = 0; i < clientCount; i++) {
-            System.out.println((i + 1) + ". " + clients[i].getClientId() + " - " + clients[i].getClientName());
+            System.out.println((i + 1) + ". " +
+                    clients[i].getClientId() + " - " +
+                    clients[i].getClientName());
+
             if (clients[i].getPoliciesCount() > 0) {
                 System.out.println("   Policies:");
-                clients[i].printPolicies(); // now 1-based numbering
+                clients[i].printPolicies();
             }
         }
 
-        int choice = -1;
         while (true) {
-            choice = getIntegerInput("Select client by number (1-" + clientCount + "): ");
+            int choice = getIntegerInput("Select client (1-" + clientCount + "): ");
+
             if (choice >= 1 && choice <= clientCount) {
                 return clients[choice - 1];
-            } else {
-                System.out.println("Invalid choice. Enter a number between 1 and " + clientCount);
             }
+
+            System.out.println("Invalid choice. Try again.");
         }
     }
 
@@ -165,6 +174,7 @@ public class InsureRight {
             double coverage = getDoubleInput("Enter Coverage Amount: ");
 
             Policy policy = null;
+
             switch (type) {
                 case 1:
                     int age = getIntegerInput("Enter Age: ");
@@ -172,24 +182,28 @@ public class InsureRight {
                     boolean pre = scanner.nextBoolean();
                     policy = new HealthPolicy(policyId, provider, coverage, age, pre);
                     break;
+
                 case 2:
                     double vehicleValue = getDoubleInput("Enter Vehicle Value: ");
                     int years = getIntegerInput("Years No Claims: ");
                     policy = new MotorPolicy(policyId, provider, coverage, vehicleValue, years);
                     break;
+
                 case 3:
                     double sqm = getDoubleInput("Property Size (sqm): ");
                     System.out.print("Flood Risk (true/false): ");
                     boolean flood = scanner.nextBoolean();
                     policy = new HomePolicy(policyId, provider, coverage, sqm, flood);
                     break;
+
                 default:
                     System.out.println("Invalid policy type");
                     return;
             }
 
             client.addPolicy(policy);
-            System.out.println("Policy added successfully to client " + client.getClientId() + "!");
+
+            System.out.println("Policy added successfully to client " + client.getClientId());
 
         } catch (Exception e) {
             System.out.println("Exception: " + e.getMessage());
@@ -204,30 +218,38 @@ public class InsureRight {
             if (client == null) return;
 
             if (client.getPoliciesCount() == 0) {
-                System.out.println("Client has no policies to remove.");
+                System.out.println("Client has no policies.");
                 return;
             }
 
             System.out.println("Client Policies:");
+
             for (int i = 0; i < client.getPoliciesCount(); i++) {
                 Policy p = client.getPolicy(i);
+
                 if (p != null) {
                     String type = p.getClass().getSimpleName().replace("Policy", "");
+
                     System.out.printf("%d: %s (%s) Provider: %s Coverage: £%.2f Premium: £%.2f\n",
-                            i + 1, p.getPolicyId(), type, p.getProviderName(), p.getCoverageAmount(), p.monthlyPremium());
+                            i + 1,
+                            p.getPolicyId(),
+                            type,
+                            p.getProviderName(),
+                            p.getCoverageAmount(),
+                            p.monthlyPremium());
                 }
             }
 
-            int choice = -1;
             while (true) {
-                choice = getIntegerInput("Enter policy number to remove (1-" + client.getPoliciesCount() + "): ");
+                int choice = getIntegerInput("Enter policy number to remove: ");
+
                 if (choice >= 1 && choice <= client.getPoliciesCount()) {
                     client.removePolicy(choice - 1);
                     System.out.println("Policy removed successfully!");
                     break;
-                } else {
-                    System.out.println("Invalid choice. Enter a number between 1 and " + client.getPoliciesCount());
                 }
+
+                System.out.println("Invalid choice. Try again.");
             }
 
         } catch (Exception e) {
@@ -236,31 +258,41 @@ public class InsureRight {
         }
     }
 
-    // ================= PRINT SINGLE CLIENT =================
+    // ================= PRINT =================
     public static void printSingleClient() {
         try {
             Client client = selectClient();
-            if (client == null) return;
-            client.printSummary();
+            if (client != null) {
+                client.printSummary();
+            }
         } catch (Exception e) {
             System.out.println("Exception: " + e.getMessage());
         }
     }
 
-    // ================= PRINT ALL CLIENTS =================
     public static void printAllClients() {
+
+        int processed = 0;
+
         try {
             if (clientCount == 0) {
                 throw new Exception("No clients available");
             }
 
             System.out.println("=== ALL REGISTERED CLIENTS ===");
+
             for (int i = 0; i < clientCount; i++) {
                 clients[i].printSummary();
                 System.out.println("----------------------------------------");
+                processed++;
             }
+
         } catch (Exception e) {
             System.out.println("Exception: " + e.getMessage());
+
+        } finally {
+            
+            System.out.println("Clients processed: " + processed);
         }
     }
 

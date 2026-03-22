@@ -1,18 +1,15 @@
 /**
- * Abstract class representing a generic insurance policy.
- * This class serves as the base for all policy types.
+ * Abstract base class for all policy types in the system.
  * 
- * Demonstrates:
- * - Abstraction
- * - Encapsulation
- * - Method overriding (toString)
+ * This class holds common attributes shared by all policies
+ * and forces each subclass to implement its own premium calculation.
  */
 public abstract class Policy {
 
-    // Unique policy ID (Format: PL-XXXX)
+    // Policy ID (expected format: PL-XXXX)
     protected String policyId;
 
-    // Name of insurance provider
+    // Name of the insurance provider
     protected String providerName;
 
     // Coverage amount in pounds (£)
@@ -24,11 +21,7 @@ public abstract class Policy {
     public Policy() {}
 
     /**
-     * Parameterized constructor
-     * @param policyId Unique ID of policy
-     * @param providerName Insurance provider
-     * @param coverageAmount Amount covered
-     * @throws Exception if ID format is invalid
+     * Parameterised constructor
      */
     public Policy(String policyId, String providerName, double coverageAmount) throws Exception {
         setPolicyId(policyId);
@@ -36,55 +29,57 @@ public abstract class Policy {
         setCoverageAmount(coverageAmount);
     }
 
-    // ================= GETTERS & SETTERS =================
+    // ================= GETTERS =================
 
     public String getPolicyId() {
         return policyId;
-    }
-
-    /**
-     * Validates policy ID format
-     */
-    public void setPolicyId(String policyId) throws Exception {
-        if (!policyId.matches("PL-\\d{4}")) {
-            throw new Exception("Invalid Policy ID format. Expected: PL-XXXX");
-        }
-        this.policyId = policyId;
     }
 
     public String getProviderName() {
         return providerName;
     }
 
-    public void setProviderName(String providerName) {
-        this.providerName = providerName;
-    }
-
     public double getCoverageAmount() {
         return coverageAmount;
     }
 
+    // ================= SETTERS =================
+
     /**
-     * Ensures coverage amount is valid
+     * Validates that policy ID follows PL-XXXX format
+     */
+    public void setPolicyId(String policyId) throws Exception {
+        if (!policyId.matches("PL-\\d{4}")) {
+            throw new Exception("Invalid Policy ID format. Expected PL-XXXX");
+        }
+        this.policyId = policyId;
+    }
+
+    public void setProviderName(String providerName) {
+        this.providerName = providerName;
+    }
+
+    /**
+     * Ensures coverage amount is positive
      */
     public void setCoverageAmount(double coverageAmount) {
-        assert coverageAmount > 0 : "Coverage amount must be positive";
+        assert coverageAmount > 0 : "Coverage amount must be greater than 0";
         this.coverageAmount = coverageAmount;
     }
 
-    // ================= ABSTRACT METHOD =================
+    // ================= CORE BEHAVIOUR =================
 
     /**
-     * Calculates the monthly premium of a policy
-     * @return monthly premium value
+     * Each policy type must define how its monthly premium is calculated
      */
     public abstract double monthlyPremium();
 
     /**
-     * Returns a formatted string representation of policy
+     * Returns a formatted representation of the policy
      */
     @Override
     public String toString() {
-        return String.format("%-10s %-10s £%.2f", policyId, providerName, coverageAmount);
+        return String.format("%-10s %-12s £%.2f",
+                policyId, providerName, coverageAmount);
     }
 }
