@@ -4,12 +4,12 @@
 public interface Assessable {
 
     /**
-     * Checks if client meets coverage rule
+     * This checks if client meets the coverage rule
      */
     boolean isWithinCoverageLimit();
 
     /**
-     * Prints summary of client details
+     * This will print summary of client details
      */
     void printSummary();
 }

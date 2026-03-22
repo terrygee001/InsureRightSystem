@@ -6,7 +6,6 @@
 
 **InsureRightSystem** is a Java-based console application designed to manage insurance clients and their policies. This project demonstrates object-oriented programming principles, encapsulation, exception handling, and proper software design.
 
----
 
 ## 1. Submission Details
 

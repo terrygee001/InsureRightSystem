@@ -1,6 +1,6 @@
 /**
- * Represents a health insurance policy.
- * Includes age-based premium calculation and pre-existing condition surcharge.
+ * This file represents the health insurance policy.
+ * It includes age-based premium calculation and pre-existing condition surcharge.
  */
 public class HealthPolicy extends Policy {
 
@@ -21,7 +21,7 @@ public class HealthPolicy extends Policy {
     }
 
     /**
-     * Validates age range
+     * This will validate age range
      */
     public void setAge(int age) {
         assert age >= 0 && age <= 120 : "Age must be between 0 and 120";
@@ -37,7 +37,7 @@ public class HealthPolicy extends Policy {
     }
 
     /**
-     * Calculates premium based on age factor and condition
+     * This calculates premium based on age factor and condition
      */
     @Override
     public double monthlyPremium() {

@@ -1,7 +1,7 @@
 /**
- * Client class
- * Implements Assessable interface
- * Manages client information and policies
+ * This is the Client class
+ * It implements Assessable interface
+ * It also manages client information and policies
  */
 public class Client implements Assessable {
 
@@ -10,7 +10,7 @@ public class Client implements Assessable {
     private String clientName;
     private double monthlyIncome;
 
-    private Policy[] policies = new Policy[5]; // Max 5 policies
+    private Policy[] policies = new Policy[5]; // This can take maximum of 5 policies
     private int policyCount = 0;
 
     // ================= CONSTRUCTORS =================
@@ -46,7 +46,7 @@ public class Client implements Assessable {
 
     // ================= POLICY MANAGEMENT =================
     public void addPolicy(Policy policy) throws Exception {
-        if (policyCount >= 5) throw new Exception("Max policy limit reached (5 policies)");
+        if (policyCount >= 5) throw new Exception("Maximum policy limit reached (5 policies)");
 
         // Check for duplicates safely
         for (int i = 0; i < policyCount; i++) {
@@ -69,7 +69,7 @@ public class Client implements Assessable {
             throw new Exception("Invalid policy index or policy already removed");
         }
 
-        // Shift policies left after removal
+        // This will shift the policies left after removal
         for (int i = index; i < policyCount - 1; i++) {
             policies[i] = policies[i + 1];
         }
@@ -99,7 +99,7 @@ public class Client implements Assessable {
     }
 
     public void printPolicies() {
-        // Display 1-based numbering for user clarity
+        // This Displays 1-based numbering for user clarity
         for (int i = 0; i < policyCount; i++) {
             if (policies[i] != null) {
                 Policy p = policies[i];
