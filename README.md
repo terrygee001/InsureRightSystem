@@ -11,8 +11,8 @@
 
 - **Format:** Submit all source code files (`.java`) in a single compressed (zipped) folder.  
 - **Documentation:** The code is fully documented with comments to facilitate understanding and assessment.  
-- **GitHub Repository:** [https://github.com/Martin4dbest/TerryG-InsureRightSystem](https://github.com/Martin4dbest/TerryG-InsureRightSystem)
-
+- **GitHub Repository:** 
+https://github.com/terrygee001/InsureRightSystem
 ---
 
 ## 2. Project Overview
