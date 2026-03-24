@@ -1,4 +1,4 @@
-# TerryG-InsureRightSystem
+# InsureRightSystem
 
 **Student:** Terry Iwuji  
 **Course/Assignment:** CO1105 - Assignment (30%)  
@@ -66,8 +66,9 @@ InsureRightSystem/
 
 1. **Clone the repository:**
 
-git clone https://github.com/Martin4dbest/TerryG-InsureRightSystem.git
-cd TerryG-InsureRightSystem
+git clone https://github.com/terrygee001/InsureRightSystem.git
+---
+cd InsureRightSystem
 
 2. **Compile all Java files:**
 javac *.java
